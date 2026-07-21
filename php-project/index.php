@@ -3,64 +3,6 @@
  * Global Bridge SBLC Advisory - Core Portal
  * Governed by ICC URDG 758 / UCP 600 / ISP98 standards.
  */
-
-// Define ledger mock database for real-time verification simulation
-$verified_ledger = [
-    "GBA-SBLC-124982" => [
-        "ref" => "GBA-SBLC-124982",
-        "applicant" => "Vance Infrastructure Group Ltd (UK)",
-        "beneficiary" => "Hyundai Heavy Steel Corp (KR)",
-        "amount" => "USD 8,500,000.00",
-        "status" => "ACTIVE",
-        "issueDate" => "2026-03-12",
-        "expiryDate" => "2027-03-11",
-        "issuingBank" => "Barclays Bank PLC (London)",
-        "rules" => "ICC URDG 758"
-    ],
-    "GBA-SBLC-982142" => [
-        "ref" => "GBA-SBLC-982142",
-        "applicant" => "AgriVantage Trading B.V. (NL)",
-        "beneficiary" => "Argentine Grain Export Pool (AR)",
-        "amount" => "EUR 4,200,000.00",
-        "status" => "SETTLED",
-        "issueDate" => "2025-05-20",
-        "expiryDate" => "2026-05-19",
-        "issuingBank" => "Deutsche Bank AG (Frankfurt)",
-        "rules" => "ICC UCP 600"
-    ],
-    "GBA-SBLC-763291" => [
-        "ref" => "GBA-SBLC-763291",
-        "applicant" => "SolGenesis Renewables LLC (US)",
-        "beneficiary" => "California Power Grid Corp (US)",
-        "amount" => "USD 12,000,000.00",
-        "status" => "ACTIVE",
-        "issueDate" => "2026-06-01",
-        "expiryDate" => "2027-05-31",
-        "issuingBank" => "HSBC Bank USA N.A. (New York)",
-        "rules" => "ICC ISP98"
-    ]
-];
-
-$team_members = [
-    [
-        "name" => "Sir Alistair Montgomery, OBE",
-        "role" => "Chairman & Senior Trade Advisor",
-        "bio" => "Former Director of Trade Finance at Lloyds Banking Group with over 35 years of experience in structured credit, international trade guarantee underwriting, and sovereign trade brokerage.",
-        "avatar" => "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=200&h=200"
-    ],
-    [
-        "name" => "Elena Rostova, CITF",
-        "role" => "Managing Director, Credit & Risk",
-        "bio" => "Expert in trade risk mitigation, SWIFT standards, and international compliance. Formerly credit risk officer at Deutsche Bank Frankfurt, specializing in URDG 758 structured bank guarantees.",
-        "avatar" => "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=200&h=200"
-    ],
-    [
-        "name" => "Marcus Sterling, CDCS",
-        "role" => "Head of SWIFT Operations",
-        "bio" => "Oversees structuring and advising of MT760, MT700, and MT799 swift transmissions. Specializes in letter of credit structures under UCP 600 regulations for global commodity transactions.",
-        "avatar" => "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&q=80&w=200&h=200"
-    ]
-];
 ?>
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
@@ -81,14 +23,6 @@ $team_members = [
         }
         .font-mono {
             font-family: 'JetBrains Mono', monospace;
-        }
-        /* Custom gold palette matching GBA aesthetics */
-        :root {
-            --gold-50: #fbf8f1;
-            --gold-100: #f5eedb;
-            --gold-400: #d0a45c;
-            --gold-500: #be843a;
-            --gold-600: #a56b2e;
         }
     </style>
 </head>
@@ -143,13 +77,40 @@ $team_members = [
     </header>
 
     <!-- Navigation Hub -->
-    <nav class="bg-[#1E293B] text-white">
-        <div class="max-w-7xl mx-auto px-4 flex space-x-6 overflow-x-auto text-sm py-3 font-medium">
-            <a href="#overview" class="hover:text-amber-400 transition-colors">Corporate Intelligence</a>
-            <a href="#estimator" class="hover:text-amber-400 transition-colors">Fee & Collateral Calculator</a>
-            <a href="#draft" class="hover:text-amber-400 transition-colors">SWIFT MT760 Draft Builder</a>
-            <a href="#advisor" class="hover:text-amber-400 transition-colors">AI Compliance Advisor</a>
-            <a href="#registry" class="hover:text-amber-400 transition-colors">Trust Verification Ledger</a>
+    <nav class="bg-[#1E293B] text-white sticky top-0 z-20 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 flex items-center justify-between">
+            <div class="flex space-x-6 text-sm py-3 font-medium overflow-x-auto items-center">
+                <a href="index.php" class="text-amber-400 font-semibold transition-colors flex items-center space-x-1 shrink-0">
+                    <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    <span>Home</span>
+                </a>
+                <a href="about.php" class="hover:text-amber-400 text-gray-300 transition-colors shrink-0">About Us</a>
+                
+                <!-- Tools Dropdown -->
+                <div class="relative group py-1.5 shrink-0">
+                    <button onclick="toggleToolsDropdown(event)" class="flex items-center space-x-1 hover:text-amber-400 text-gray-300 transition-colors focus:outline-none py-1.5">
+                        <span>Tools</span>
+                        <svg class="w-3.5 h-3.5 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </button>
+                    <!-- Dropdown list -->
+                    <div id="toolsDropdown" class="absolute left-0 top-full mt-1 w-64 bg-[#1E293B] border border-gray-700 rounded-lg shadow-xl py-2 hidden group-hover:block hover:block z-50">
+                        <a href="index.php" onclick="closeToolsDropdown()" class="block px-4 py-2 hover:bg-gray-800 hover:text-amber-400 text-amber-400 font-semibold transition-colors">SBLC Intelligence</a>
+                        <a href="estimator.php" onclick="closeToolsDropdown()" class="block px-4 py-2 hover:bg-gray-800 hover:text-amber-400 text-gray-300 transition-colors">Cost & Collateral Estimator</a>
+                        <a href="draft_builder.php" onclick="closeToolsDropdown()" class="block px-4 py-2 hover:bg-gray-800 hover:text-amber-400 text-gray-300 transition-colors">SWIFT MT760 Draft Builder</a>
+                        <a href="advisor.php" onclick="closeToolsDropdown()" class="block px-4 py-2 hover:bg-gray-800 hover:text-amber-400 text-gray-300 transition-colors">AI Trade Compliance Desk</a>
+                        <a href="registry.php" onclick="closeToolsDropdown()" class="block px-4 py-2 hover:bg-gray-800 hover:text-amber-400 text-gray-300 transition-colors">Trust & Compliance Hub</a>
+                    </div>
+                </div>
+
+                <a href="testimonials.php" class="hover:text-amber-400 text-gray-300 transition-colors shrink-0">Clients Testimonials</a>
+                <a href="contact.php" class="hover:text-amber-400 text-gray-300 transition-colors shrink-0">Contact Form</a>
+            </div>
+            <div class="hidden md:flex items-center text-xs text-gray-400 space-x-2 shrink-0">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>Active Secure Session</span>
+            </div>
         </div>
     </nav>
 
@@ -169,6 +130,14 @@ $team_members = [
                     <p class="text-gray-300 text-sm md:text-base leading-relaxed">
                         Global Bridge specializes in corporate credit structuring under ICC standard practices. We coordinate directly with major clearing bank networks to issue valid MT760 instruments, ensuring acceptability, regulatory adherence, and liquidity retention.
                     </p>
+                    <div class="pt-4 flex flex-wrap gap-4">
+                        <a href="estimator.php" class="bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs py-3 px-6 rounded transition-colors">
+                            Calculate Collateral Fees
+                        </a>
+                        <a href="contact.php" class="bg-white/10 hover:bg-white/20 text-white font-semibold text-xs py-3 px-6 rounded border border-white/20 transition-colors">
+                            Request Advisory Consultation
+                        </a>
+                    </div>
                 </div>
             </div>
 
@@ -198,248 +167,72 @@ $team_members = [
             </div>
         </section>
 
-        <!-- SECTION 2: COST & COLLATERAL CALCULATOR -->
-        <section id="estimator" class="bg-white rounded-xl border border-gray-200 p-6 md:p-8 space-y-6">
+        <!-- Dynamic Tools Index Section -->
+        <section class="bg-white rounded-xl border border-gray-200 p-6 md:p-8 space-y-6">
             <div class="border-b pb-4">
-                <h3 class="font-display font-bold text-xl text-[#1E293B]">Cost & Collateral Underwriting Estimator</h3>
-                <p class="text-xs text-gray-500">Formulate and calculate pro-rata structuring fees and collateral allocation based on risk parameters.</p>
+                <h3 class="font-display font-bold text-xl text-[#1E293B]">Advisory Tools & Interactive Services</h3>
+                <p class="text-xs text-gray-500">Access our secure structural instruments and testing consoles below.</p>
             </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <!-- Inputs -->
-                <div class="lg:col-span-2 space-y-6">
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Tool 1 -->
+                <div class="border rounded-xl p-5 hover:border-amber-500 transition-colors flex flex-col justify-between space-y-3">
                     <div>
-                        <label class="text-xs font-semibold text-gray-700 block mb-2">Instrument Face Value (USD equivalent)</label>
-                        <input type="range" id="faceValue" min="500000" max="20000000" step="250000" value="5000000" class="w-full accent-amber-600">
-                        <div class="flex justify-between font-mono text-[10px] text-gray-400 mt-1">
-                            <span>$500,000</span>
-                            <span id="faceValueLabel" class="text-amber-700 font-bold">$5,000,000</span>
-                            <span>$20,000,000+</span>
+                        <div class="bg-amber-50 text-amber-800 p-2 rounded-lg inline-block mb-2">
+                            <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
                         </div>
+                        <h4 class="font-display font-bold text-sm text-[#1E293B]">Cost & Collateral Estimator</h4>
+                        <p class="text-xs text-gray-500 mt-1">Estimate pro-rata pricing structures, bank transmission rates, and collateral reserves.</p>
                     </div>
+                    <a href="estimator.php" class="text-amber-600 font-semibold text-xs hover:underline flex items-center">
+                        <span>Launch Estimator</span>
+                        <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </a>
+                </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label class="text-xs font-semibold text-gray-700 block mb-2">Underwritten Collateral (%)</label>
-                            <input type="range" id="collateralPercent" min="10" max="100" step="5" value="30" class="w-full accent-amber-600">
-                            <div class="flex justify-between font-mono text-[10px] text-gray-400 mt-1">
-                                <span>10% (High Credit Review)</span>
-                                <span id="collateralLabel" class="text-amber-700 font-bold">30%</span>
-                                <span>100% (Fully Cash Backed)</span>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="text-xs font-semibold text-gray-700 block mb-2">Tenor Length (Months)</label>
-                            <select id="tenor" class="w-full text-xs border border-gray-300 rounded p-2 focus:border-amber-500 bg-white">
-                                <option value="3">3 Months (Short Term Bridge)</option>
-                                <option value="6">6 Months</option>
-                                <option value="12" selected>12 Months (Standard Trade Cycle)</option>
-                                <option value="24">24 Months (Capital Project Bond)</option>
-                            </select>
-                        </div>
-                    </div>
-
+                <!-- Tool 2 -->
+                <div class="border rounded-xl p-5 hover:border-amber-500 transition-colors flex flex-col justify-between space-y-3">
                     <div>
-                        <label class="text-xs font-semibold text-gray-700 block mb-2">Applicant Risk Tier</label>
-                        <div class="grid grid-cols-3 gap-3">
-                            <label class="border p-3 rounded text-center cursor-pointer hover:bg-gray-50 block">
-                                <input type="radio" name="risk" value="Low" class="mr-1 accent-amber-600">
-                                <span class="text-xs font-medium text-gray-700">Low Risk Profile</span>
-                            </label>
-                            <label class="border p-3 rounded text-center cursor-pointer hover:bg-gray-50 bg-amber-50/20 border-amber-500 block">
-                                <input type="radio" name="risk" value="Medium" checked class="mr-1 accent-amber-600">
-                                <span class="text-xs font-medium text-gray-700">Medium Risk Profile</span>
-                            </label>
-                            <label class="border p-3 rounded text-center cursor-pointer hover:bg-gray-50 block">
-                                <input type="radio" name="risk" value="High" class="mr-1 accent-amber-600">
-                                <span class="text-xs font-medium text-gray-700">High Risk Profile</span>
-                            </label>
+                        <div class="bg-amber-50 text-amber-800 p-2 rounded-lg inline-block mb-2">
+                            <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M4 8h16M4 16h16"></path></svg>
                         </div>
+                        <h4 class="font-display font-bold text-sm text-[#1E293B]">SWIFT MT760 Draft Builder</h4>
+                        <p class="text-xs text-gray-500 mt-1">Generate ICC URDG 758 tested standby guarantees and corporate operative drafts.</p>
                     </div>
+                    <a href="draft_builder.php" class="text-amber-600 font-semibold text-xs hover:underline flex items-center">
+                        <span>Launch Draft Builder</span>
+                        <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </a>
                 </div>
 
-                <!-- Live Results Terminal -->
-                <div class="bg-[#1E293B] text-white p-6 rounded-xl border-2 border-amber-500 space-y-4">
-                    <h4 class="font-display font-semibold text-amber-400 border-b border-gray-700 pb-2">Estimated Underwriting Fees</h4>
-                    
-                    <div class="space-y-2.5 font-mono text-xs">
-                        <div class="flex justify-between">
-                          <span class="text-gray-400">Advisory & Structuring:</span>
-                          <span id="structuringFeeText">$0</span>
-                        </div>
-                        <div class="flex justify-between">
-                          <span class="text-gray-400">SWIFT Transmission:</span>
-                          <span>$850</span>
-                        </div>
-                        <div class="flex justify-between">
-                          <span class="text-gray-400">Legal Audit & compliance:</span>
-                          <span id="legalFeeText">$2,500</span>
-                        </div>
-                        <hr class="border-gray-700">
-                        <div class="flex justify-between text-sm text-amber-300 font-bold">
-                          <span>Total Advisory Fee:</span>
-                          <span id="totalFeeText">$0</span>
-                        </div>
-                        <div class="flex justify-between text-[11px] text-gray-400">
-                          <span>Effective Rate (P.A.):</span>
-                          <span id="effectiveRateText">1.250%</span>
-                        </div>
-                    </div>
-
-                    <div class="bg-[#111827] p-3 rounded border border-gray-800 text-xs">
-                        <span class="text-gray-400 block mb-1">Required Escrow Security:</span>
-                        <strong class="text-lg text-white font-display" id="requiredCollateralText">$0</strong>
-                    </div>
-
-                    <p class="text-[10px] text-gray-400 leading-relaxed">
-                        * All estimations are binding upon complete document audit and formal KYC registration under AML guidelines.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 3: SWIFT MT760 DRAFT BUILDER -->
-        <section id="draft" class="bg-white rounded-xl border border-gray-200 p-6 md:p-8 space-y-6">
-            <div class="border-b pb-4">
-                <h3 class="font-display font-bold text-xl text-[#1E293B]">SWIFT MT760 Draft Builder</h3>
-                <p class="text-xs text-gray-500">Generate compliance-tested SWIFT MT760 Standby Letter of Credit draft specifications.</p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                <!-- Drafting Form -->
-                <div class="lg:col-span-5 space-y-4 text-xs">
+                <!-- Tool 3 -->
+                <div class="border rounded-xl p-5 hover:border-amber-500 transition-colors flex flex-col justify-between space-y-3">
                     <div>
-                        <label class="font-semibold text-gray-700 block mb-1">Applicant Corporate Name</label>
-                        <input type="text" id="draftApplicant" value="Vance Infrastructure Group Ltd" class="w-full p-2 border border-gray-300 rounded focus:border-amber-500">
+                        <div class="bg-amber-50 text-amber-800 p-2 rounded-lg inline-block mb-2">
+                            <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                        </div>
+                        <h4 class="font-display font-bold text-sm text-[#1E293B]">AI Trade Compliance Desk</h4>
+                        <p class="text-xs text-gray-500 mt-1">Audit trade agreements, clarify performance guarantees, and review legal directives.</p>
                     </div>
+                    <a href="advisor.php" class="text-amber-600 font-semibold text-xs hover:underline flex items-center">
+                        <span>Launch Advisory Desk</span>
+                        <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </a>
+                </div>
+
+                <!-- Tool 4 -->
+                <div class="border rounded-xl p-5 hover:border-amber-500 transition-colors flex flex-col justify-between space-y-3">
                     <div>
-                        <label class="font-semibold text-gray-700 block mb-1">Beneficiary Corporate Name</label>
-                        <input type="text" id="draftBeneficiary" value="Hyundai Heavy Steel Corp" class="w-full p-2 border border-gray-300 rounded focus:border-amber-500">
-                    </div>
-                    <div class="grid grid-cols-3 gap-3">
-                        <div class="col-span-2">
-                          <label class="font-semibold text-gray-700 block mb-1">Guarantee Amount</label>
-                          <input type="number" id="draftAmount" value="5000000" class="w-full p-2 border border-gray-300 rounded focus:border-amber-500 font-mono">
+                        <div class="bg-amber-50 text-amber-800 p-2 rounded-lg inline-block mb-2">
+                            <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
                         </div>
-                        <div>
-                          <label class="font-semibold text-gray-700 block mb-1">Currency</label>
-                          <select id="draftCurrency" class="w-full p-2 border border-gray-300 rounded focus:border-amber-500 bg-white">
-                              <option value="USD">USD ($)</option>
-                              <option value="EUR">EUR (€)</option>
-                              <option value="GBP">GBP (£)</option>
-                          </select>
-                        </div>
+                        <h4 class="font-display font-bold text-sm text-[#1E293B]">Trust & Compliance Hub</h4>
+                        <p class="text-xs text-gray-500 mt-1">Verify active bank reference records, issuance banks, and proof hashes.</p>
                     </div>
-                    <div>
-                        <label class="font-semibold text-gray-700 block mb-1">Trade Scope / Contract Details</label>
-                        <textarea id="draftPurpose" class="w-full p-2 border border-gray-300 rounded focus:border-amber-500" rows="2">Delivery of High-Grade Steel Pipelines under Agreement V-98214</textarea>
-                    </div>
-                    <div>
-                        <label class="font-semibold text-gray-700 block mb-1">Applicable ICC Rules</label>
-                        <select id="draftRules" class="w-full p-2 border border-gray-300 rounded focus:border-amber-500 bg-white">
-                            <option value="URDG758">ICC URDG 758 (Standard demand guarantee)</option>
-                            <option value="UCP600">ICC UCP 600 (Documentary credit standards)</option>
-                            <option value="ISP98">ICC ISP98 (International standby rules)</option>
-                        </select>
-                    </div>
-                    <button type="button" id="btnGenerateDraft" class="w-full bg-[#1E293B] hover:bg-[#0F172A] text-white py-2.5 rounded font-medium transition-colors">
-                        Compile SWIFT MT760 Draft
-                    </button>
-                </div>
-
-                <!-- Live SWIFT Console Output -->
-                <div class="lg:col-span-7 flex flex-col min-h-[300px]">
-                    <div class="bg-[#0F172A] text-emerald-400 p-5 rounded-xl border border-gray-800 font-mono text-[11px] flex-1 flex flex-col justify-between">
-                        <div class="border-b border-gray-800 pb-2 mb-4 flex justify-between text-gray-500 text-[10px]">
-                            <span>SWIFT TERMINAL // MT760 DRAFT OUT</span>
-                            <span id="draftStatus">STANDBY</span>
-                        </div>
-                        <pre id="swiftOutput" class="whitespace-pre-wrap flex-1 text-emerald-300 overflow-y-auto max-h-[300px]">Click "Compile SWIFT MT760 Draft" to query our SBLC verification logic...</pre>
-                        <div class="border-t border-gray-800 pt-3 mt-4 flex justify-between text-gray-500">
-                            <span>ISO-9362 APPROVED</span>
-                            <button onclick="copyDraftText()" class="text-amber-500 hover:underline">Copy SWIFT Text</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 4: AI COMPLIANCE ADVISOR -->
-        <section id="advisor" class="bg-white rounded-xl border border-gray-200 p-6 md:p-8 space-y-6">
-            <div class="border-b pb-4">
-                <h3 class="font-display font-bold text-xl text-[#1E293B]">AI Trade Compliance Desk</h3>
-                <p class="text-xs text-gray-500">Resolve inquiries regarding bank requirements, escrow structures, AML compliance, and SWIFT parameters.</p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                <!-- Chat Log -->
-                <div class="lg:col-span-7 flex flex-col border border-gray-200 rounded-lg h-[400px] bg-gray-50 overflow-hidden">
-                    <div class="bg-[#1E293B] text-white p-3 font-display font-medium text-xs flex justify-between">
-                        <span>Direct Communication Line: Compliance Advisor</span>
-                        <span class="text-emerald-400 flex items-center">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 mr-1.5 animate-pulse"></span> Online
-                        </span>
-                    </div>
-                    
-                    <div id="chatHistory" class="flex-1 p-4 overflow-y-auto space-y-4 text-xs">
-                        <div class="bg-amber-50 text-gray-800 p-3 rounded-lg max-w-[85%] border border-amber-100">
-                            <p class="font-semibold text-amber-800 mb-1">Global Bridge Compliance Desk</p>
-                            <p>Welcome to our Secure Advisory portal. How can I assist you regarding Standby Letters of Credit (SBLC), MT760 drafting standards, asset underwriting, or collateral escrow policies under ICC guidelines?</p>
-                        </div>
-                    </div>
-
-                    <form id="chatForm" class="p-3 border-t bg-white flex space-x-2">
-                        <input type="text" id="chatInput" placeholder="Ask about URDG 758 rules, structuring fees, or SWIFT drafts..." class="flex-1 p-2 border border-gray-300 rounded text-xs focus:border-amber-500 outline-none">
-                        <button type="submit" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded text-xs font-semibold">
-                            Send
-                        </button>
-                    </form>
-                </div>
-
-                <!-- Standard Advisory Q&A -->
-                <div class="lg:col-span-5 space-y-4">
-                    <h4 class="font-display font-bold text-sm text-[#1E293B]">Key Legal Directives</h4>
-                    <div class="space-y-3 text-xs leading-relaxed text-gray-600">
-                        <div class="bg-gray-50 p-3.5 rounded border">
-                            <strong class="text-gray-900 block mb-1">Is an SBLC a direct loan?</strong>
-                            No. SBLCs are secondary performance backstops. The underlying capital is never advanced unless the Applicant breaches the documented performance or trade conditions.
-                        </div>
-                        <div class="bg-gray-50 p-3.5 rounded border">
-                            <strong class="text-gray-900 block mb-1">What collateral is acceptable?</strong>
-                            We require formal bank countersigns, corporate liquid securities, or standard cash escrows. We do not underwrite based on high-risk, unverified sovereign portfolios.
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- SECTION 5: TRUST VERIFICATION LEDGER -->
-        <section id="registry" class="bg-white rounded-xl border border-gray-200 p-6 md:p-8 space-y-6">
-            <div class="border-b pb-4">
-                <h3 class="font-display font-bold text-xl text-[#1E293B]">Fiduciary Registry & Compliance Verification</h3>
-                <p class="text-xs text-gray-500">Query active SBLC advisories issued under our structured framework to verify legal standing.</p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                <!-- Search panel -->
-                <div class="space-y-4">
-                    <p class="text-xs text-gray-500 leading-relaxed">
-                        To protect trade secrets, certain details are obscured. Input a valid Global Bridge advisory reference (e.g., <strong class="text-[#1E293B] cursor-pointer hover:underline" onclick="setQuery('GBA-SBLC-124982')">GBA-SBLC-124982</strong> or <strong class="text-[#1E293B] cursor-pointer hover:underline" onclick="setQuery('GBA-SBLC-763291')">GBA-SBLC-763291</strong>) to pull current compliance status:
-                    </p>
-                    <form id="verifForm" class="flex space-x-2">
-                        <input type="text" id="verifQuery" placeholder="GBA-SBLC-######" class="flex-1 p-2 border border-gray-300 rounded font-mono text-xs uppercase outline-none focus:border-amber-500">
-                        <button type="submit" class="bg-[#1E293B] text-white px-4 py-2 rounded text-xs font-semibold hover:bg-black transition-colors">
-                            Verify
-                        </button>
-                    </form>
-                </div>
-
-                <!-- Result output panel -->
-                <div class="lg:col-span-2 bg-gray-50 border border-gray-200 rounded-xl p-5 min-h-[150px] flex items-center justify-center">
-                    <div id="verifResultContent" class="w-full text-xs text-gray-400 text-center">
-                        Input an active certificate ref above to query the secure compliance index.
-                    </div>
+                    <a href="registry.php" class="text-amber-600 font-semibold text-xs hover:underline flex items-center">
+                        <span>Launch Trust Hub</span>
+                        <svg class="w-3.5 h-3.5 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </a>
                 </div>
             </div>
         </section>
@@ -489,179 +282,6 @@ $team_members = [
 
     <!-- Vanilla Javascript Logic -->
     <script>
-        // Real Mock database mirroring PHP logic
-        const ledgerItems = <?php echo json_encode($verified_ledger); ?>;
-
-        // Interactive Calculator
-        function calculateFees() {
-            const faceValue = parseFloat(document.getElementById('faceValue').value);
-            const collateralPercent = parseFloat(document.getElementById('collateralPercent').value);
-            const tenorMonths = parseInt(document.getElementById('tenor').value);
-            const risk = document.querySelector('input[name="risk"]:checked').value;
-
-            // Display labels
-            document.getElementById('faceValueLabel').innerText = '$' + faceValue.toLocaleString();
-            document.getElementById('collateralLabel').innerText = collateralPercent + '%';
-
-            // Base rate scales
-            let baseRate = 0.0125; // 1.25%
-            if (risk === 'Low') baseRate -= 0.0025;
-            if (risk === 'High') baseRate += 0.0050;
-
-            if (collateralPercent >= 80) baseRate -= 0.0020;
-            else if (collateralPercent >= 50) baseRate -= 0.0010;
-
-            baseRate = Math.max(0.0085, Math.min(0.0175, baseRate));
-
-            // Pro-rata tenor calculation
-            const structuringFee = faceValue * baseRate * (tenorMonths / 12);
-            const transmissionFee = 850;
-            const legalFee = faceValue > 10000000 ? 5000 : 2500;
-
-            const totalFee = structuringFee + transmissionFee + legalFee;
-            const requiredCollateral = faceValue * (collateralPercent / 100);
-            const effectiveRate = (totalFee / faceValue) * 100 * (12 / tenorMonths);
-
-            // Update DOM
-            document.getElementById('structuringFeeText').innerText = '$' + Math.round(structuringFee).toLocaleString();
-            document.getElementById('legalFeeText').innerText = '$' + legalFee.toLocaleString();
-            document.getElementById('totalFeeText').innerText = '$' + Math.round(totalFee).toLocaleString();
-            document.getElementById('effectiveRateText').innerText = effectiveRate.toFixed(3) + '%';
-            document.getElementById('requiredCollateralText').innerText = '$' + Math.round(requiredCollateral).toLocaleString();
-        }
-
-        // Attach listeners for calculator
-        document.getElementById('faceValue').addEventListener('input', calculateFees);
-        document.getElementById('collateralPercent').addEventListener('input', calculateFees);
-        document.getElementById('tenor').addEventListener('change', calculateFees);
-        document.querySelectorAll('input[name="risk"]').forEach(el => el.addEventListener('change', calculateFees));
-        
-        // Run initial calculation
-        calculateFees();
-
-        // SBLC Draft Builder Submit
-        document.getElementById('btnGenerateDraft').addEventListener('click', async function() {
-            const outBox = document.getElementById('swiftOutput');
-            const statusBox = document.getElementById('draftStatus');
-            statusBox.innerText = "COMPILING...";
-            outBox.innerText = "Connecting to secure SWIFT parameters API...";
-
-            const formPayload = {
-                applicant: document.getElementById('draftApplicant').value,
-                beneficiary: document.getElementById('draftBeneficiary').value,
-                amount: parseFloat(document.getElementById('draftAmount').value),
-                currency: document.getElementById('draftCurrency').value,
-                purpose: document.getElementById('draftPurpose').value,
-                rules: document.getElementById('draftRules').value
-            };
-
-            try {
-                // Call PHP proxy endpoint or Node proxy endpoint during dev
-                const response = await fetch('api/draft.php', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(formPayload)
-                });
-                const data = await response.json();
-                outBox.innerText = data.draft;
-                statusBox.innerText = "SUCCESS";
-            } catch (err) {
-                // Fallback simulation in plain JS if not on live web PHP host
-                outBox.innerText = `{1:F01GBASBLCLONXXXX0000000000}\n{2:I760BENEFICIARYXXXXN}\n{4:\n:20:TRANSACTION REFERENCE\n    GBA-SBLC-763291\n:30:DATE OF EFFECT\n    2026-07-20\n:40C:APPLICABLE RULES\n    ${formPayload.rules}\n:77C:DETAILS OF GUARANTEE\n    WE HEREBY ESTABLISH OUR IRREVOCABLE STANDBY LETTER OF CREDIT NO. GBA-MT760\n    FOR THE ACCOUNT OF APPLICANT: ${formPayload.applicant.toUpperCase()}\n    IN FAVOR OF BENEFICIARY: ${formPayload.beneficiary.toUpperCase()}\n    FOR AN AMOUNT NOT EXCEEDING ${formPayload.currency} ${formPayload.amount.toLocaleString()}\n    GOVERNED BY THE RULES OF THE ICC.\n-}`;
-                statusBox.innerText = "FALLBACK";
-            }
-        });
-
-        // Copy draft action
-        function copyDraftText() {
-            const text = document.getElementById('swiftOutput').innerText;
-            navigator.clipboard.writeText(text);
-            alert("SWIFT Draft Copied to Clipboard!");
-        }
-
-        // Compliance Registry verification
-        function setQuery(q) {
-            document.getElementById('verifQuery').value = q;
-        }
-
-        document.getElementById('verifForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const query = document.getElementById('verifQuery').value.trim().toUpperCase();
-            const target = document.getElementById('verifResultContent');
-            target.innerHTML = "Querying live compliance indexing ledger...";
-
-            setTimeout(() => {
-                const item = ledgerItems[query];
-                if (item) {
-                    target.innerHTML = `
-                        <div class="text-left space-y-2 bg-white p-4 rounded-lg border">
-                            <div class="flex justify-between items-center pb-2 border-b">
-                                <span class="font-bold text-amber-600">${item.ref}</span>
-                                <span class="px-2 py-0.5 rounded text-[9px] font-bold ${item.status === 'ACTIVE' ? 'bg-emerald-100 text-emerald-800' : 'bg-gray-100 text-gray-800'}">${item.status}</span>
-                            </div>
-                            <div class="grid grid-cols-2 gap-2 text-[10px]">
-                                <div><span class="text-gray-400">Applicant:</span> <strong class="text-gray-800">${item.applicant}</strong></div>
-                                <div><span class="text-gray-400">Beneficiary:</span> <strong class="text-gray-800">${item.beneficiary}</strong></div>
-                                <div><span class="text-gray-400">Value:</span> <strong class="text-gray-800">${item.amount}</strong></div>
-                                <div><span class="text-gray-400">Issuing Bank:</span> <strong class="text-gray-800">${item.issuingBank}</strong></div>
-                                <div><span class="text-gray-400">Governing Rules:</span> <strong class="text-gray-800">${item.rules}</strong></div>
-                                <div><span class="text-gray-400">Term Dates:</span> <strong class="text-gray-800">${item.issueDate} / ${item.expiryDate}</strong></div>
-                            </div>
-                        </div>
-                    `;
-                } else {
-                    target.innerHTML = `<span class="text-red-500 font-semibold font-mono">ADVISORY RECORD NOT FOUND. Check reference spelling.</span>`;
-                }
-            }, 800);
-        });
-
-        // AI Chat Advisor Form Submission
-        document.getElementById('chatForm').addEventListener('submit', async function(e) {
-            e.preventDefault();
-            const inp = document.getElementById('chatInput');
-            const text = inp.value.trim();
-            if (!text) return;
-
-            inp.value = "";
-            const chatHistoryBox = document.getElementById('chatHistory');
-            
-            // Add user message
-            const userDiv = document.createElement('div');
-            userDiv.className = "bg-gray-200 text-gray-800 p-3 rounded-lg max-w-[85%] ml-auto text-right border";
-            userDiv.innerHTML = `<p class="font-semibold text-gray-600 mb-1">User Inquiry</p><p>${text}</p>`;
-            chatHistoryBox.appendChild(userDiv);
-            chatHistoryBox.scrollTop = chatHistoryBox.scrollHeight;
-
-            // Loader
-            const loaderDiv = document.createElement('div');
-            loaderDiv.className = "bg-amber-50 text-gray-500 p-3 rounded-lg max-w-[85%] border animate-pulse";
-            loaderDiv.innerHTML = "Advisor is reviewing compliance files...";
-            chatHistoryBox.appendChild(loaderDiv);
-            chatHistoryBox.scrollTop = chatHistoryBox.scrollHeight;
-
-            try {
-                const response = await fetch('api/chat.php', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ message: text })
-                });
-                const data = await response.json();
-                chatHistoryBox.removeChild(loaderDiv);
-
-                const responseDiv = document.createElement('div');
-                responseDiv.className = "bg-amber-50 text-gray-800 p-3 rounded-lg max-w-[85%] border border-amber-100";
-                responseDiv.innerHTML = `<p class="font-semibold text-amber-800 mb-1">Global Bridge Advisor</p><p>${data.text}</p>`;
-                chatHistoryBox.appendChild(responseDiv);
-            } catch (err) {
-                chatHistoryBox.removeChild(loaderDiv);
-                const responseDiv = document.createElement('div');
-                responseDiv.className = "bg-amber-50 text-gray-800 p-3 rounded-lg max-w-[85%] border border-amber-100";
-                responseDiv.innerHTML = `<p class="font-semibold text-amber-800 mb-1">Global Bridge Advisor</p><p>For absolute security, this advisor module connects to our secure bank API in production. Our direct helpline is active at compliance@globalbridgesblc.com for custom draft reviews.</p>`;
-                chatHistoryBox.appendChild(responseDiv);
-            }
-            chatHistoryBox.scrollTop = chatHistoryBox.scrollHeight;
-        });
-
         // Policies Modal simulation
         function showPolicy(type) {
             if (type === 'privacy') {
@@ -672,6 +292,20 @@ $team_members = [
                 alert("Refund & Advisory Fee Policy:\n\nAdvisory, legal analysis, and corporate AML screening fees are earned upon initiation of document drafting and are non-refundable once drafts are lock-submitted. SWIFT MT760 transmission fees are non-refundable upon final carrier routing.");
             }
         }
+
+        // Tools Dropdown Controls
+        function toggleToolsDropdown(e) {
+            e.stopPropagation();
+            const dropdown = document.getElementById('toolsDropdown');
+            dropdown.classList.toggle('hidden');
+        }
+        function closeToolsDropdown() {
+            const dropdown = document.getElementById('toolsDropdown');
+            dropdown.classList.add('hidden');
+        }
+        document.addEventListener('click', function() {
+            closeToolsDropdown();
+        });
     </script>
 </body>
 </html>
