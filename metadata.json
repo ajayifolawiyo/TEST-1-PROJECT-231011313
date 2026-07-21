@@ -1,0 +1,6 @@
+{
+  "name": "Global Bridge SBLC Portal",
+  "description": "A comprehensive, high-integrity platform for structured trade finance, specializing in Standby Letters of Credit (SBLC) with interactive calculators, draft generators, compliance registry verification, and AI-powered advisory services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
